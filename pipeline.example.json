@@ -1,0 +1,29 @@
+[
+  {
+    "action": "goto",
+    "url": "https://example.com/"
+  },
+  {
+    "action": "goto",
+    "url": "${BROWSER_AI_LOGIN_URL}",
+    "optional": true
+  },
+  {
+    "action": "run",
+    "max_steps": 8,
+    "objective": "On the current page only: fill login fields with ${BROWSER_AI_LOGIN_USERNAME} / ${BROWSER_AI_LOGIN_PASSWORD} and submit."
+  },
+  {
+    "action": "goto",
+    "url": "https://example.com/admin"
+  },
+  {
+    "action": "sleep",
+    "seconds": 1
+  },
+  {
+    "action": "assert_url",
+    "contains": "/admin",
+    "optional": true
+  }
+]
